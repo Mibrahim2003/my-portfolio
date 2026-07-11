@@ -68,3 +68,24 @@ body {
 .pixelated canvas {
   image-rendering: pixelated;
 }
+
+/* Avatar idle: 2 frames on a 32px-wide sheet, stepped (no easing). */
+@keyframes avatar-idle {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -32px 0;
+  }
+}
+
+.avatar-idle {
+  background-repeat: no-repeat;
+  animation: avatar-idle 1.6s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-idle {
+    animation: none;
+  }
+}

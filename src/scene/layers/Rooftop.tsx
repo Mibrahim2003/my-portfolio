@@ -1,16 +1,20 @@
-/** Flat Peshawar roof: floor slab + low boundary wall along the back edge. */
+import { useTimeOfDay } from '../../systems/timeOfDay';
+import { spriteUrl } from '../sprites';
+
+/** Flat Peshawar roof: brick parapet (y192-209) + concrete floor (y210-269). */
 export default function Rooftop() {
+  const phase = useTimeOfDay((s) => s.phase);
+
   return (
-    <div className="absolute inset-0" aria-hidden="true">
-      {/* Back boundary wall */}
-      <div
-        className="absolute inset-x-0"
-        style={{ top: 192, height: 18, background: 'var(--rooftop-wall)' }}
-      />
-      {/* Roof floor */}
-      <div
-        className="absolute inset-x-0"
-        style={{ top: 210, bottom: 0, background: 'var(--rooftop)' }}
+    <div className="absolute inset-0 pixelated" aria-hidden="true">
+      <img
+        src={spriteUrl(`sprites/rooftop/rooftop-${phase}.png`)}
+        alt=""
+        width={480}
+        height={78}
+        draggable={false}
+        className="absolute left-0"
+        style={{ top: 192 }}
       />
     </div>
   );
