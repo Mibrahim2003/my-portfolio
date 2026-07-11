@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+/*
+ * Time-of-day palettes (technical-design.md §3).
+ * Each phase class swaps the full custom-property set on the scene root.
+ * --sky-1 = top band, --sky-2 = mid band, --sky-3 = horizon band.
+ * Placeholder colors for Phase 1; refined during the art pass.
+ */
+.phase-dawn {
+  --sky-1: #574180;
+  --sky-2: #c97a54;
+  --sky-3: #f0bd7a;
+  --light: #ffe8c9;
+  --window-glow: transparent;
+  --silhouette: #3d2f52;
+  --rooftop: #6b5644;
+  --rooftop-wall: #7d6650;
+}
+
+.phase-day {
+  --sky-1: #4a90d9;
+  --sky-2: #6fb3e8;
+  --sky-3: #a8d5f2;
+  --light: #ffffff;
+  --window-glow: transparent;
+  --silhouette: #5a748c;
+  --rooftop: #8c7358;
+  --rooftop-wall: #a08464;
+}
+
+.phase-dusk {
+  --sky-1: #3d2b56;
+  --sky-2: #b34a6e;
+  --sky-3: #ee8a4e;
+  --light: #ffc79e;
+  --window-glow: #ffd27d;
+  --silhouette: #2a1e3d;
+  --rooftop: #4f3d3a;
+  --rooftop-wall: #5e4a42;
+}
+
+.phase-night {
+  --sky-1: #0d1030;
+  --sky-2: #1a1f4d;
+  --sky-3: #2a3166;
+  --light: #9aa8e8;
+  --window-glow: #ffd27d;
+  --silhouette: #131022;
+  --rooftop: #2a2438;
+  --rooftop-wall: #352d44;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #14121f;
+  color: #e8e4f0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Pixel discipline: every sprite scales with hard edges. */
+.pixelated,
+.pixelated img,
+.pixelated canvas {
+  image-rendering: pixelated;
+}
